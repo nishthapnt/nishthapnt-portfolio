@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* palette pulled from the avatar illustration */
+  --color-cream: #fce8db;
+  --color-ink: #30263a;
+  --color-coral: #f0553f;
+  --color-sun: #f6c344;
+  --color-hoodie: #3e3a8c;
+  --color-leaf: #7d9a3f;
+  --color-pink: #e8669b;
+  --color-sky: #5b8def;
+  --color-desk: #d9806c; /* front face of the desk, a shade darker than its top */
+  --color-frame: #2f2b66;
+
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-bricolage);
+  --font-hand: var(--font-space-grotesk);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-ink);
+  background-color: var(--color-frame);
+  background-image: url("/images/frame-pattern.svg");
+  background-size: 64px 64px;
+}
+
+/* display headings: heavy grotesque, tightened; kickers/labels: bold grotesque */
+@layer base {
+  .font-display {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .font-hand {
+    letter-spacing: -0.01em;
+  }
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+/* soft, elevated surface used for cards, buttons and chips */
+@utility sticker {
+  box-shadow:
+    0 1px 2px rgb(48 38 58 / 0.06),
+    0 12px 32px -12px rgb(48 38 58 / 0.22);
+}
+@utility sticker-sm {
+  box-shadow:
+    0 1px 2px rgb(48 38 58 / 0.08),
+    0 4px 12px -4px rgb(48 38 58 / 0.22);
+}
+
+/* sections fade up as they scroll in (progressive enhancement, no JS) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- hero ---------- */
+
+/* big colourful letters with a tonal (not black) drop shadow */
+.hero-letter {
+  display: inline-block;
+  color: var(--c);
+  text-shadow:
+    0.035em 0.045em 0 color-mix(in srgb, var(--c) 62%, var(--color-ink)),
+    0 0.12em 0.25em rgb(48 38 58 / 0.18);
+  transform: translateY(var(--y)) rotate(var(--r));
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: default;
+}
+.hero-letter:hover {
+  transform: translateY(calc(var(--y) - 0.08em)) rotate(calc(var(--r) * -1.6));
+}
+
+.hero-drop {
+  display: inline-block;
+  animation: hero-drop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+@keyframes hero-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-55%) rotate(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-fade {
+  animation: hero-fade 800ms ease-out both;
+  animation-delay: var(--d, 900ms);
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-twinkle {
+  animation: hero-twinkle 2.8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  transform-origin: center;
+}
+@keyframes hero-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(0.72) rotate(18deg);
+  }
+}
+
+.hero-glow {
+  background: radial-gradient(
+    circle,
+    rgb(255 214 110 / 0.55) 0%,
+    rgb(255 214 110 / 0.22) 35%,
+    transparent 68%
+  );
+  animation: hero-glow 4s ease-in-out infinite;
+}
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drop,
+  .hero-rise,
+  .hero-fade,
+  .hero-twinkle,
+  .hero-glow {
+    animation: none;
+  }
+  .hero-letter {
+    transition: none;
+  }
+}
