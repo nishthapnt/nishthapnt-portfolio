@@ -80,6 +80,10 @@ export const MenuIcon = (p: IconProps) => (
   </Base>
 );
 
+/** Rounded 5-point star used around the hero lettering and portrait. */
+export const STAR_PATH =
+  "M10.95 3.87Q12.00 1.80 13.05 3.87L14.57 6.85Q15.29 8.27 16.87 8.52L20.17 9.04Q22.46 9.40 20.82 11.04L18.46 13.40Q17.33 14.53 17.58 16.11L18.10 19.41Q18.47 21.70 16.40 20.64L13.42 19.13Q12.00 18.40 10.58 19.13L7.60 20.64Q5.53 21.70 5.90 19.41L6.42 16.11Q6.67 14.53 5.54 13.40L3.18 11.04Q1.54 9.40 3.83 9.04L7.13 8.52Q8.71 8.27 9.43 6.85Z";
+
 /** Little 4-point sparkle used as a bullet / decoration. */
 export const SparkleIcon = ({ fill = "currentColor", ...p }: IconProps) => (
   <svg viewBox="0 0 24 24" aria-hidden {...p}>

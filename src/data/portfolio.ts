@@ -3,7 +3,7 @@
 
 export const profile = {
   name: "Nishtha Pant",
-  role: "Full-Stack & Integrations Engineer",
+  role: "Full-Stack Engineer",
   location: "Nainital, India",
   email: "nishthapnt@gmail.com",
   github: "https://github.com/nishthapnt",
@@ -161,6 +161,7 @@ export const featuredProjects: Project[] = [
     ],
     tags: ["Next.js", "TypeScript", "GraphQL Yoga", "Bun", "Prisma", "PostgreSQL", "Capacitor"],
     image: "/images/projects/typespeed.webp",
+    link: "https://typing-game-tawny-beta.vercel.app/",
     color: "var(--color-sun)",
   },
   {

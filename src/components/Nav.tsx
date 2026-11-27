@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { navLinks, profile } from "@/data/portfolio";
 import { MenuIcon, XIcon } from "@/components/icons";
+import ThemeToggle from "@/components/ThemeToggle";
 
 /**
  * Floating pill nav. Hidden while the hero is on screen (the hero has its own
@@ -12,6 +13,32 @@ export default function Nav() {
   const [visible, setVisible] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+
+  // Slide the dark pill under whichever link is current.
+  useLayoutEffect(() => {
+    const place = () => {
+      const pill = pillRef.current;
+      const list = listRef.current;
+      const link = list?.querySelector<HTMLElement>("a[aria-current]");
+      if (!pill || !list) return;
+      if (!link) {
+        pill.style.opacity = "0";
+        return;
+      }
+      // measure against the list (links sit in positioned <li>s above the pill)
+      const l = link.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      pill.style.opacity = "1";
+      pill.style.width = `${l.width}px`;
+      pill.style.height = `${l.height}px`;
+      pill.style.transform = `translate(${l.left - box.left}px, ${l.top - box.top}px)`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [active]);
 
   useEffect(() => {
     const hero = document.getElementById("home");
@@ -62,19 +89,27 @@ export default function Nav() {
           href="#home"
           className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 font-display text-lg leading-none"
         >
-          <span className="flex size-8 items-center justify-center rounded-full bg-coral text-sm text-cream">
+          <span className="flex size-8 items-center justify-center rounded-full bg-coral text-sm text-paper">
             N
           </span>
           <span className="hidden sm:inline">Nishtha</span>
         </a>
 
-        <ul className="hidden items-center gap-0.5 text-[15px] font-medium md:flex">
+        <ul
+          ref={listRef}
+          className="relative hidden items-center gap-0.5 text-[15px] font-medium md:flex"
+        >
+          <span
+            ref={pillRef}
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 rounded-full bg-ink opacity-0 transition-all duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none"
+          />
           {navLinks.map((l) => (
-            <li key={l.id}>
+            <li key={l.id} className="relative">
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
-                className="rounded-full px-3.5 py-2 transition hover:bg-ink/10 aria-[current]:bg-ink aria-[current]:text-cream"
+                className="block rounded-full px-3.5 py-2 transition-colors duration-300 hover:bg-ink/10 aria-[current]:text-cream aria-[current]:hover:bg-transparent"
               >
                 {l.label}
               </a>
@@ -83,11 +118,12 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-1.5">
+          <ThemeToggle className="size-9 rounded-full hover:bg-ink/10" />
           <a
             href={profile.resume}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-sun px-4 py-1.5 text-[15px] font-semibold transition hover:bg-coral hover:text-cream"
+            className="rounded-full bg-sun px-4 py-1.5 text-[15px] font-semibold text-night transition hover:bg-coral hover:text-paper"
           >
             Resume
           </a>

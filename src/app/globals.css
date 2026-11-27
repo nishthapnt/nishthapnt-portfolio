@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* palette pulled from the avatar illustration */
-  --color-cream: #fce8db;
-  --color-ink: #30263a;
+  /* palette pulled from the avatar illustration.
+     cream / ink / surface / hoodie switch with the theme (see below);
+     paper and night are the fixed light and dark for text on coloured fills. */
+  --color-cream: var(--theme-cream);
+  --color-ink: var(--theme-ink);
+  --color-surface: var(--theme-surface);
+  --color-hoodie: var(--theme-hoodie);
+  --color-paper: #fce8db;
+  --color-night: #30263a;
   --color-coral: #f0553f;
   --color-sun: #f6c344;
-  --color-hoodie: #3e3a8c;
   --color-leaf: #7d9a3f;
   --color-pink: #e8669b;
   --color-sky: #5b8def;
@@ -17,6 +22,27 @@
   --font-display: var(--font-bricolage);
   --font-hand: var(--font-space-grotesk);
 }
+
+/* ---------- light / dark themes ----------
+   Dark by default; the toggle saves a choice and sets data-theme on <html>. */
+:root {
+  --theme-cream: #1b1729;
+  --theme-ink: #f4e9e0;
+  --theme-surface: #27213a;
+  --theme-hoodie: #9d97ea;
+  --theme-on-hoodie: #1b1729;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --theme-cream: #fce8db;
+  --theme-ink: #30263a;
+  --theme-surface: #ffffff;
+  --theme-hoodie: #3e3a8c;
+  --theme-on-hoodie: #fce8db;
+  color-scheme: light;
+}
+/* dark: variant matches whenever light has not been chosen */
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
 
 html {
   scroll-behavior: smooth;
@@ -38,11 +64,22 @@ body {
   .font-hand {
     letter-spacing: -0.01em;
   }
+
+  /* one visible keyboard focus ring everywhere (mouse clicks don't show it).
+     In the base layer so a component's own focus style still wins. */
+  :focus-visible {
+    outline: 2.5px solid var(--color-hoodie);
+    outline-offset: 3px;
+  }
+  /* on the always-navy surfaces (footer, contact card) navy would vanish */
+  .bg-frame :focus-visible {
+    outline-color: var(--color-sun);
+  }
 }
 
 ::selection {
   background: var(--color-sun);
-  color: var(--color-ink);
+  color: var(--color-night);
 }
 
 /* soft, elevated surface used for cards, buttons and chips */
@@ -65,6 +102,205 @@ body {
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
+    /* same fade-up, each item a beat after the previous (set --i per item) */
+    .reveal-step {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 10%) entry calc(50% + var(--i, 0) * 10%);
+    }
+    /* polaroids: fall in from a steeper tilt */
+    .reveal-drop {
+      animation: reveal-drop linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 12%) entry calc(60% + var(--i, 0) * 12%);
+    }
+    /* small markers pop to full size */
+    .reveal-pop {
+      animation: reveal-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 100%;
+    }
+    /* heading marker swipe paints in from the left */
+    .marker-draw {
+      transform-origin: left center;
+      animation: marker-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%; /* fully painted as soon as the heading is in view */
+    }
+    /* timeline rail grows as the list is read */
+    .line-draw {
+      transform-origin: top center;
+      animation: line-draw linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 60%;
+    }
+  }
+}
+
+@keyframes reveal-drop {
+  from {
+    opacity: 0;
+    transform: translateY(48px) rotate(-8deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes marker-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes line-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- interaction animations ----------- */
+
+/* theme switch: the new theme is clipped in from the toggle (ThemeToggle.tsx) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* design lightbox pops open and fades closed */
+.dialog-pop {
+  opacity: 0;
+  transform: translateY(16px) scale(0.94);
+  transition:
+    opacity 220ms ease-out,
+    transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    overlay 380ms allow-discrete,
+    display 380ms allow-discrete;
+}
+.dialog-pop[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .dialog-pop[open] {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+}
+.dialog-pop::backdrop {
+  opacity: 0;
+  transition:
+    opacity 300ms ease-out,
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+.dialog-pop[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .dialog-pop[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* project "Show highlights" slides open (browsers without ::details-content just snap) */
+:root {
+  interpolate-size: allow-keywords;
+}
+.project-details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 350ms allow-discrete;
+}
+.project-details[open]::details-content {
+  block-size: auto;
+}
+
+/* success tick: badge bounces in, then the check draws */
+.pop-in {
+  animation: pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: none;
+  }
+}
+.tick-draw {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  animation: tick-draw 350ms ease-out 300ms forwards;
+}
+@keyframes tick-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* gentle drift for doodles */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+
+/* light sweep across a badge every few seconds */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.75) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: shine 4.5s ease-in-out 1s infinite;
+}
+@keyframes shine {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
   }
 }
 @keyframes reveal {
@@ -82,6 +318,20 @@ body {
   html {
     scroll-behavior: auto;
   }
+  .shine::after,
+  .float,
+  .pop-in,
+  .tick-draw {
+    animation: none;
+  }
+  .tick-draw {
+    stroke-dashoffset: 0;
+  }
+  .dialog-pop,
+  .dialog-pop::backdrop,
+  .project-details::details-content {
+    transition: none;
+  }
 }
 
 /* ---------- hero ---------- */
@@ -91,7 +341,7 @@ body {
   display: inline-block;
   color: var(--c);
   text-shadow:
-    0.035em 0.045em 0 color-mix(in srgb, var(--c) 62%, var(--color-ink)),
+    0.035em 0.045em 0 color-mix(in srgb, var(--c) 62%, var(--color-night)),
     0 0.12em 0.25em rgb(48 38 58 / 0.18);
   transform: translateY(var(--y)) rotate(var(--r));
   transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -159,6 +409,21 @@ body {
   }
 }
 
+.star-sticker {
+  transform: rotate(var(--r, 0deg));
+  animation: star-bob 4.5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes star-bob {
+  0%,
+  100% {
+    transform: rotate(var(--r, 0deg)) translateY(0);
+  }
+  50% {
+    transform: rotate(calc(var(--r, 0deg) + 8deg)) translateY(-6%);
+  }
+}
+
 .hero-glow {
   background: radial-gradient(
     circle,
@@ -186,6 +451,7 @@ body {
   .hero-rise,
   .hero-fade,
   .hero-twinkle,
+  .star-sticker,
   .hero-glow {
     animation: none;
   }
