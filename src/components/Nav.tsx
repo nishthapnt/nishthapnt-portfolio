@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { navLinks, profile } from "@/data/portfolio";
 import { MenuIcon, XIcon } from "@/components/icons";
@@ -89,10 +90,15 @@ export default function Nav() {
           href="#home"
           className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 font-display text-lg leading-none"
         >
-          <span className="flex size-8 items-center justify-center rounded-full bg-coral text-sm text-paper">
-            N
-          </span>
-          <span className="hidden sm:inline">Nishtha</span>
+          <Image
+            src="/images/face.webp"
+            alt=""
+            width={64}
+            height={64}
+            loading="eager"
+            className="size-8 rounded-full"
+          />
+          <span className="sr-only sm:not-sr-only">Nishtha</span>
         </a>
 
         <ul
