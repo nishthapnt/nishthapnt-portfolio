@@ -69,10 +69,9 @@ export default function Contact() {
           color="var(--color-coral)"
         >
           <p>
-            I am looking for engineering roles where I build directly with
-            the people who will use the software, including forward-deployed
-            and integration work. Send a message and I will respond within one
-            to two business days.
+            I&rsquo;m looking for full-stack and software engineering roles,
+            especially on teams building AI and automation into their
+            products. I reply within two business days.
           </p>
         </SectionHeading>
 
@@ -105,7 +104,7 @@ export default function Contact() {
 
             <p className="mb-7 inline-flex w-fit items-center gap-2 rounded-full bg-paper/10 px-3 py-1 text-sm font-semibold">
               <span className="size-2 rounded-full bg-[#9bc25a]" />
-              Open to engineering roles
+              Open to software engineering roles
             </p>
 
             <ul className="relative space-y-5">

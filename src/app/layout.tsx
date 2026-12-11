@@ -22,13 +22,13 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: "Nishtha Pant | Full-Stack Engineer",
+  title: "Nishtha Pant | Full-Stack Software Engineer",
   description:
-    "Portfolio of Nishtha Pant, a full-stack engineer who ships web apps, API integrations, workflow automation and LLM features into production.",
+    "Nishtha Pant is a full-stack software engineer building production web apps in TypeScript, React and Node.js, with experience in AI and workflow automation.",
   openGraph: {
-    title: "Nishtha Pant | Full-Stack Engineer",
+    title: "Nishtha Pant | Full-Stack Software Engineer",
     description:
-      "Full-stack apps, API integrations and workflow automation, shipped to production.",
+      "Full-stack software engineer: TypeScript, React, Node.js, AI and automation.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },

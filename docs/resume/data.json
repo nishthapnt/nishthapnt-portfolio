@@ -1,0 +1,197 @@
+{
+  "profile": {
+    "name": "Nishtha Pant",
+    "role": "Software Engineer · Full-Stack & AI",
+    "location": "Nainital, India",
+    "email": "nishthapnt@gmail.com",
+    "github": "https://github.com/nishthapnt",
+    "linkedin": "https://www.linkedin.com/in/nishtha-pant-4a8748268/",
+    "website": "https://nishthapnt-portfolio.vercel.app/",
+    "resume": "/nishthapnt_resume.pdf",
+    "formspree": "https://formspree.io/f/mykdeovq",
+    "summary": "Full-stack and AI software engineer building production web apps in TypeScript, React, Next.js, Node.js and PostgreSQL. Ships LLM features end to end: embeddings-based semantic search, structured outputs and event-driven workflows (Inngest, n8n), from design through testing, deployment and production debugging."
+  },
+  "skillGroups": [
+    {
+      "title": "Languages",
+      "skills": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "SQL",
+        "Java",
+        "C++ (foundational)"
+      ]
+    },
+    {
+      "title": "Frontend",
+      "skills": [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Zustand",
+        "HTML & CSS"
+      ]
+    },
+    {
+      "title": "Backend & Databases",
+      "skills": [
+        "Node.js",
+        "Express",
+        "Fastify",
+        "Bun",
+        "GraphQL Yoga",
+        "Socket.IO",
+        "PostgreSQL",
+        "MongoDB",
+        "Prisma",
+        "Drizzle ORM",
+        "Supabase"
+      ]
+    },
+    {
+      "title": "AI & LLM",
+      "skills": [
+        "LLM APIs",
+        "AI Agents",
+        "Embeddings & Semantic Search",
+        "Structured Outputs",
+        "Prompt Engineering",
+        "LangChain",
+        "Transformers.js",
+        "Groq"
+      ]
+    },
+    {
+      "title": "Integration & Automation",
+      "skills": [
+        "REST APIs",
+        "Webhooks",
+        "WebSockets",
+        "n8n",
+        "Inngest",
+        "Async Processing",
+        "FFmpeg"
+      ]
+    },
+    {
+      "title": "DevOps & Tools",
+      "skills": [
+        "Git",
+        "GitHub Actions CI",
+        "Docker",
+        "Vitest",
+        "Unit & E2E Testing",
+        "Vercel",
+        "Render",
+        "Capacitor"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "AI Automation & Full-Stack Developer Intern",
+      "company": "OptiServ Consulting Private Limited",
+      "period": "Aug 2026 to Nov 2026",
+      "points": [
+        "Shipped full-stack features in Next.js, React, TypeScript and Node.js across FreshCAN, Kinetix and Kangrooo.",
+        "Built AI content-generation services on LLM, image, video and voice APIs, including an FFmpeg video pipeline.",
+        "Designed n8n and Inngest workflows with webhooks, polling, retries and API orchestration.",
+        "Owned deployment, production debugging and end-to-end feature delivery."
+      ]
+    },
+    {
+      "role": "Software Engineering Intern",
+      "company": "PIdust Technologies",
+      "period": "Nov 2025 to Aug 2026",
+      "points": [
+        "Built and shipped full-stack web apps with React and Express.",
+        "Diagnosed and fixed performance bottlenecks with targeted optimizations.",
+        "Built the company website with responsive, fast-loading interfaces."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Tracebase",
+      "kind": "AI-powered error monitoring platform",
+      "link": "https://tracebase-app.vercel.app/",
+      "points": [
+        "Multi-tenant backend: JWT auth, RBAC, project-level authorization and API keys",
+        "Node.js and browser SDKs with stack-trace normalization and SHA-256 fingerprinting",
+        "Inngest event pipeline with batching, retries and email alerts",
+        "MiniLM embeddings to group similar errors; LLM root-cause analysis and fix suggestions"
+      ],
+      "tags": [
+        "TypeScript",
+        "Node.js",
+        "Fastify",
+        "PostgreSQL",
+        "Inngest",
+        "Groq",
+        "React",
+        "Drizzle",
+        "Transformers.js"
+      ]
+    },
+    {
+      "title": "TypeSpeed",
+      "kind": "Full-stack web & Android app",
+      "link": "https://typing-game-tawny-beta.vercel.app/",
+      "points": [
+        "TypeScript monorepo: Next.js frontend, Bun and GraphQL Yoga backend, Prisma and PostgreSQL",
+        "JWT and bcrypt auth with server-side verification; API tests with Bun's test runner",
+        "Android build with Capacitor; cold-start handling and retries for the Render backend"
+      ],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "GraphQL Yoga",
+        "Bun",
+        "Prisma",
+        "PostgreSQL",
+        "Docker",
+        "Capacitor"
+      ]
+    },
+    {
+      "title": "SyncSpace",
+      "kind": "Real-time collaboration platform",
+      "link": "https://sync-space-iota.vercel.app/",
+      "points": [
+        "Express, Socket.IO and MongoDB server with password-protected rooms, rate limiting and Helmet",
+        "Shared whiteboard (fabric.js) with live cursors, undo/redo and saved boards; synced video queue",
+        "Unit tests (Vitest, node:test) and end-to-end browser tests running in GitHub Actions CI"
+      ],
+      "tags": [
+        "React",
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "MongoDB",
+        "GitHub Actions"
+      ]
+    }
+  ],
+  "achievement": {
+    "title": "NASA Space Apps Challenge",
+    "place": "2nd Place",
+    "year": "2025",
+    "project": "AI/GenAI Satellite Imagery Processing System",
+    "points": [
+      "Built a generative AI pipeline that processes and annotates large-scale NASA satellite imagery for scientific analysis."
+    ]
+  },
+  "education": [
+    {
+      "school": "Birla Institute of Applied Sciences",
+      "degree": "B.Tech in Computer Science and Engineering",
+      "period": "Aug 2023 to Aug 2027"
+    },
+    {
+      "school": "D.A.V. Centenary Public School",
+      "degree": "Higher Secondary (Class XII)",
+      "period": "Mar 2021 to Mar 2023"
+    }
+  ]
+}

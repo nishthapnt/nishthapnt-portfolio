@@ -1,16 +1,20 @@
 // Everything the site says about Nishtha lives here, so content edits never
-// need to touch layout code. Sources: docs/resume-info.md + the old portfolio.
+// need to touch layout code. The resume PDF is generated from this file too
+// (`npm run resume`), so the site and the resume can't drift apart.
 
 export const profile = {
   name: "Nishtha Pant",
-  role: "Full-Stack Engineer",
+  role: "Software Engineer · Full-Stack & AI",
   location: "Nainital, India",
   email: "nishthapnt@gmail.com",
   github: "https://github.com/nishthapnt",
   linkedin: "https://www.linkedin.com/in/nishtha-pant-4a8748268/",
-  resume:
-    "https://drive.google.com/file/d/1HeJUAvJeSAGdExvFAa2N0fIcM_fFCVVJ/view?usp=sharing",
+  website: "https://nishthapnt-portfolio.vercel.app/",
+  resume: "/nishthapnt_resume.pdf",
   formspree: "https://formspree.io/f/mykdeovq",
+  // Resume-only: the one-paragraph summary at the top of the PDF.
+  summary:
+    "Full-stack and AI software engineer building production web apps in TypeScript, React, Next.js, Node.js and PostgreSQL. Ships LLM features end to end: embeddings-based semantic search, structured outputs and event-driven workflows (Inngest, n8n), from design through testing, deployment and production debugging.",
 };
 
 export const navLinks = [
@@ -25,21 +29,24 @@ export const skillGroups = [
   {
     title: "Languages",
     color: "var(--color-sun)",
-    skills: ["Python", "TypeScript", "JavaScript (ES6+)", "SQL", "Java", "C++"],
+    skills: [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "SQL",
+      "Java",
+      "C++ (foundational)",
+    ],
   },
   {
-    title: "Integration & Data",
-    color: "var(--color-pink)",
+    title: "Frontend",
+    color: "var(--color-leaf)",
     skills: [
-      "REST APIs",
-      "Webhooks",
-      "Third-party APIs",
-      "Data Mapping & Transformation",
-      "n8n",
-      "Inngest",
-      "Async Processing",
-      "WebSockets",
-      "FFmpeg",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Zustand",
+      "HTML & CSS",
     ],
   },
   {
@@ -47,16 +54,16 @@ export const skillGroups = [
     color: "var(--color-sky)",
     skills: [
       "Node.js",
-      "Express.js",
+      "Express",
       "Fastify",
       "Bun",
       "GraphQL Yoga",
+      "Socket.IO",
       "PostgreSQL",
       "MongoDB",
-      "Supabase",
-      "Neon",
       "Prisma",
       "Drizzle ORM",
+      "Supabase",
     ],
   },
   {
@@ -64,28 +71,41 @@ export const skillGroups = [
     color: "var(--color-coral)",
     skills: [
       "LLM APIs",
-      "Structured Outputs",
-      "Prompt & Context Design",
-      "Embeddings",
-      "Semantic Search",
-      "RAG Pipelines",
       "AI Agents",
+      "Embeddings & Semantic Search",
+      "Structured Outputs",
+      "Prompt Engineering",
       "LangChain",
-      "ChromaDB",
       "Transformers.js",
-      "Sentence Transformers",
       "Groq",
     ],
   },
   {
-    title: "Tools & Deployment",
-    color: "var(--color-hoodie)",
-    skills: ["Git", "GitHub", "Docker", "CI/CD", "Vercel", "Render", "Capacitor"],
+    title: "Integration & Automation",
+    color: "var(--color-pink)",
+    skills: [
+      "REST APIs",
+      "Webhooks",
+      "WebSockets",
+      "n8n",
+      "Inngest",
+      "Async Processing",
+      "FFmpeg",
+    ],
   },
   {
-    title: "Frontend",
-    color: "var(--color-leaf)",
-    skills: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "Zustand"],
+    title: "DevOps & Tools",
+    color: "var(--color-hoodie)",
+    skills: [
+      "Git",
+      "GitHub Actions CI",
+      "Docker",
+      "Vitest",
+      "Unit & E2E Testing",
+      "Vercel",
+      "Render",
+      "Capacitor",
+    ],
   },
 ];
 
@@ -96,12 +116,12 @@ export const experience = [
     period: "Aug 2026 to Nov 2026",
     color: "var(--color-coral)",
     points: [
-      "Integrated third-party services and managed data flows across products including FreshCAN, Kinetix and Kangrooo, owning deployment, production debugging and end-to-end feature delivery.",
-      "Designed n8n and Inngest workflows with webhooks, async processing, polling, retries and API orchestration across third-party services.",
-      "Shipped full-stack features with Next.js, React, TypeScript, Node.js and database integrations.",
-      "Connected LLM, image and video generation and voice synthesis APIs into production apps, including an automated video pipeline from script and storyboard through narration and FFmpeg composition.",
+      "Shipped full-stack features in Next.js, React, TypeScript and Node.js across FreshCAN, Kinetix and Kangrooo.",
+      "Built AI content-generation services on LLM, image, video and voice APIs, including an FFmpeg video pipeline.",
+      "Designed n8n and Inngest workflows with webhooks, polling, retries and API orchestration.",
+      "Owned deployment, production debugging and end-to-end feature delivery.",
     ],
-    tags: ["API Integrations", "n8n", "Inngest", "Node.js", "Next.js", "TypeScript", "LLM APIs"],
+    tags: ["Next.js", "TypeScript", "Node.js", "LLM APIs", "n8n", "Inngest"],
   },
   {
     role: "Software Engineering Intern",
@@ -109,12 +129,11 @@ export const experience = [
     period: "Nov 2025 to Aug 2026",
     color: "var(--color-sky)",
     points: [
-      "Developed and shipped full-stack web apps with React.js and Express.js using a component-based, maintainable architecture.",
-      "Found and fixed performance bottlenecks through debugging and targeted optimizations.",
-      "Built responsive, fast UIs and the company website with structured content layouts.",
-      "Collaborated through Git and GitHub across the whole development lifecycle.",
+      "Built and shipped full-stack web apps with React and Express.",
+      "Diagnosed and fixed performance bottlenecks with targeted optimizations.",
+      "Built the company website with responsive, fast-loading interfaces.",
     ],
-    tags: ["React.js", "Express.js", "Performance", "Git"],
+    tags: ["React", "Express", "Performance", "Git"],
   },
 ];
 
@@ -126,58 +145,60 @@ export type Project = {
   tags: string[];
   link?: string;
   image: string;
+  /** include this project in the generated resume */
+  resume?: boolean;
   color: string;
 };
 
 export const featuredProjects: Project[] = [
   {
     title: "Tracebase",
-    kind: "Error monitoring platform",
+    kind: "AI-powered error monitoring platform",
     description:
-      "Drop-in SDKs capture crashes from Node.js and browser apps; an async pipeline groups them into issues and sends alerts, and an LLM explains the probable cause with a suggested fix.",
+      "SDKs capture errors from Node.js and browser apps, an async pipeline groups them into issues, and an LLM suggests the probable cause and fix.",
     points: [
-      "LLM analysis of every captured error: probable cause, explanation and suggested fix",
-      "MiniLM embeddings + cosine similarity to group semantically similar errors, beyond exact fingerprints",
-      "Custom JS SDKs with stack-trace normalization and SHA-256 fingerprinting",
-      "Inngest pipelines for batching, retries, background jobs and email alerts",
-      "Multi-tenant: JWT auth, role-based access, project-level authorization and API keys",
+      "Multi-tenant backend: JWT auth, RBAC, project-level authorization and API keys",
+      "Node.js and browser SDKs with stack-trace normalization and SHA-256 fingerprinting",
+      "Inngest event pipeline with batching, retries and email alerts",
+      "MiniLM embeddings to group similar errors; LLM root-cause analysis and fix suggestions",
     ],
-    tags: ["TypeScript", "Fastify", "React", "PostgreSQL", "Drizzle", "Inngest", "Transformers.js", "Groq"],
+    tags: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "Inngest", "Groq", "React", "Drizzle", "Transformers.js"],
     link: "https://tracebase-app.vercel.app/",
     image: "/images/projects/tracebase.webp",
     color: "var(--color-coral)",
+    resume: true,
   },
   {
     title: "TypeSpeed",
     kind: "Full-stack web & Android app",
     description:
-      "A typing-speed application with a global leaderboard, personal dashboards and game history, shipped on the web and as a native Android app.",
+      "Typing-speed app with a global leaderboard, personal dashboards and game history, on the web and Android.",
     points: [
-      "TypeScript monorepo: Next.js frontend + Bun-powered GraphQL Yoga backend",
-      "JWT auth with bcrypt and server-side identity checks on every submitted result",
-      "Packaged for Android with Capacitor, solving CORS, API connectivity and keyboard issues",
-      "Cold-start handling and progressive retries for the Render-hosted backend",
-      "Automated API tests with Bun's test runner",
+      "TypeScript monorepo: Next.js frontend, Bun and GraphQL Yoga backend, Prisma and PostgreSQL",
+      "JWT and bcrypt auth with server-side verification; API tests with Bun's test runner",
+      "Android build with Capacitor; cold-start handling and retries for the Render backend",
     ],
-    tags: ["Next.js", "TypeScript", "GraphQL Yoga", "Bun", "Prisma", "PostgreSQL", "Capacitor"],
+    tags: ["Next.js", "TypeScript", "GraphQL Yoga", "Bun", "Prisma", "PostgreSQL", "Docker", "Capacitor"],
     image: "/images/projects/typespeed.webp",
     link: "https://typing-game-tawny-beta.vercel.app/",
     color: "var(--color-sun)",
+    resume: true,
   },
   {
     title: "SyncSpace",
-    kind: "Real-time collaboration",
+    kind: "Real-time collaboration platform",
     description:
-      "A real-time collaboration platform with video chat, synchronized YouTube watch parties and a collaborative drawing canvas.",
+      "Real-time rooms with chat, a shared whiteboard and synchronized video watching. No sign-up: create a room and share the link.",
     points: [
-      "WebSocket sync of interactions and app state across concurrent users",
-      "Collaborative drawing built on the HTML Canvas API",
-      "Video chat rooms and watch parties kept in sync across all participants",
+      "Express, Socket.IO and MongoDB server with password-protected rooms, rate limiting and Helmet",
+      "Shared whiteboard (fabric.js) with live cursors, undo/redo and saved boards; synced video queue",
+      "Unit tests (Vitest, node:test) and end-to-end browser tests running in GitHub Actions CI",
     ],
-    tags: ["React", "Node.js", "WebSockets", "Canvas API"],
+    tags: ["React", "Node.js", "Express", "Socket.IO", "MongoDB", "GitHub Actions"],
     link: "https://sync-space-iota.vercel.app/",
     image: "/images/projects/syncspace.webp",
     color: "var(--color-sky)",
+    resume: true,
   },
 ];
 
@@ -186,7 +207,7 @@ export const moreProjects: Project[] = [
     title: "Bookly",
     kind: "Appointment scheduling",
     description:
-      "Full-stack scheduling platform where customers book appointments through an interactive calendar.",
+      "Appointment booking platform with an interactive calendar and JWT authentication.",
     tags: ["Next.js", "TypeScript", "MongoDB", "JWT Auth", "Tailwind CSS"],
     link: "https://bookly-three-orcin.vercel.app/",
     image: "/images/projects/bookly.webp",
@@ -196,7 +217,7 @@ export const moreProjects: Project[] = [
     title: "PIdust.tech",
     kind: "Company website",
     description:
-      "Responsive, performance-focused website for PIdust Technologies with clean, well-structured content.",
+      "Responsive, performance-focused company website for PIdust Technologies.",
     tags: ["Next.js", "Tailwind CSS", "Responsive Design"],
     link: "https://www.pidust.tech/",
     image: "/images/projects/pidust.webp",
@@ -206,7 +227,7 @@ export const moreProjects: Project[] = [
     title: "Warung Laisan",
     kind: "Restaurant website",
     description:
-      "Website for a seafood restaurant, focused on clear navigation and strong visual presentation.",
+      "Responsive restaurant website with clear navigation and menu presentation.",
     tags: ["React", "CSS", "Responsive Design"],
     link: "https://www.laisanseafoodrestorant.com/",
     image: "/images/projects/warung.webp",
@@ -220,8 +241,7 @@ export const achievement = {
   year: "2025",
   project: "AI/GenAI Satellite Imagery Processing System",
   points: [
-    "Built an AI-powered pipeline for automated processing and annotation of large-scale NASA satellite imagery.",
-    "Applied generative AI techniques to improve interpretation and analysis of complex scientific datasets.",
+    "Built a generative AI pipeline that processes and annotates large-scale NASA satellite imagery for scientific analysis.",
   ],
 };
 

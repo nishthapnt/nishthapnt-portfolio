@@ -50,29 +50,27 @@ export default function About() {
               kicker="About"
               before="Hi, I’m"
               highlight="Nishtha."
-              after="I build software that ships."
+              after="I build full-stack software that ships."
               color="var(--color-sun)"
             />
             <div className="space-y-5 text-lg leading-relaxed text-ink/85 sm:text-xl">
               <p className="reveal-step" style={{ "--i": 0 } as CSSProperties}>
-                I&rsquo;m a full-stack engineer who ships production
-                features end to end and{" "}
-                <strong className="font-semibold text-ink">connects them to the systems a business already runs on</strong>:
-                REST APIs, webhooks, databases and third-party services.
+                I&rsquo;m a{" "}
+                <strong className="font-semibold text-ink">full-stack software engineer</strong>{" "}
+                working in TypeScript, React, Next.js, Node.js and PostgreSQL.
+                I design APIs, build interfaces and own features from first
+                commit through deployment.
               </p>
               <p className="reveal-step" style={{ "--i": 1 } as CSSProperties}>
-                Most of my recent work has been integration and automation:
-                n8n and Inngest workflows with retries and polling, data flows
-                between services, and LLM features such as structured outputs,
-                embeddings and prompt design built into real products. I own
-                what I ship, from the first build through deployment and
-                fixing what breaks in production.
+                On the AI side I build LLM features with structured outputs
+                and embeddings-based semantic search, plus event-driven
+                workflows in Inngest and n8n. I&rsquo;m currently building
+                DevOps skills with Docker and GitHub Actions CI.
               </p>
               <p className="reveal-step" style={{ "--i": 2 } as CSSProperties}>
-                I am completing a B.Tech in Computer Science and Engineering
-                at Birla Institute of Applied Sciences. I also practise
-                illustration and visual design; selected work is shown
-                below.
+                B.Tech in Computer Science and Engineering, Birla Institute of
+                Applied Sciences (2027). I also do illustration and visual
+                design.
               </p>
             </div>
           </div>

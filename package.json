@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "resume": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/resume-data.mjs && typst compile docs/resume/resume.typ docs/nishthapnt_resume.pdf && cp docs/nishthapnt_resume.pdf public/nishthapnt_resume.pdf"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

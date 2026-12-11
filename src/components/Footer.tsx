@@ -46,7 +46,7 @@ export default function Footer() {
           <div>
             <p className="font-hand text-lg font-bold text-sun">Thanks for scrolling all the way down.</p>
             <p className="mt-2 max-w-sm text-paper/75">
-              Full-stack software, integrations and automation, shipped to production.
+              Full-stack software engineering, with AI and automation.
             </p>
           </div>
 

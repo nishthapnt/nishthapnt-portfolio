@@ -36,9 +36,8 @@ export default function Designs() {
             color="var(--color-pink)"
           >
             <p>
-              Selected illustration and visual design work, produced
-              alongside my software engineering practice. Select an image to
-              view it in full.
+              Illustration and visual design work. Select an image to view it
+              full size.
             </p>
           </SectionHeading>
         </div>

@@ -57,6 +57,16 @@ public/images/    pictures, illustrations, screenshots
 
 Want to change the words? Almost everything lives in `src/data/portfolio.ts`.
 
+## 📄 resume
+
+The resume PDF is built from the same `src/data/portfolio.ts`, so the site and the resume always say the same thing. After editing the words, rebuild it with:
+
+```bash
+npm run resume
+```
+
+That writes `docs/nishthapnt_resume.pdf` and copies it to `public/`, where the site's Resume button opens it. It needs the [Typst](https://typst.app/open-source/) CLI (`cargo install typst-cli`, or grab a release binary). The layout lives in `docs/resume/resume.typ`.
+
 ## 💌 say hi
 
 [GitHub](https://github.com/nishthapnt) · [LinkedIn](https://www.linkedin.com/in/nishtha-pant-4a8748268/) · [nishthapnt@gmail.com](mailto:nishthapnt@gmail.com)
